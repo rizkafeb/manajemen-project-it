@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesanan Saya - Toko Sembako Rezeki</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar navbar-expand-lg sticky-top py-3 bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-cart-check-fill text-primary fs-3"></i>
+                <span>Toko Sembako <span class="text-primary">Rezeki</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-lg-3 fw-medium">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="katalog.html">Katalog Sembako</a></li>
+                    <li class="nav-item"><a class="nav-link" href="promo.html">Promo & Paket</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang & Lokasi</a></li>
+                </ul>
+                <div class="d-flex gap-2">
+                    <a id="nav-login-btn" href="login.html" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">
+                        <i class="bi bi-box-arrow-in-right"></i> Masuk
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== KONTEN PESANAN SAYA ==================== -->
+    <main class="container my-5 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div>
+                        <h3 class="fw-bold mb-1"><i class="bi bi-bag-check-fill text-primary me-1"></i> Pesanan Saya</h3>
+                        <p class="text-muted small mb-0">Pantau status pembayaran dan riwayat belanja sembako Anda.</p>
+                    </div>
+                    <a href="katalog.html" class="btn btn-primary rounded-pill px-4 fw-semibold">
+                        <i class="bi bi-cart-plus me-1"></i> Belanja Lagi
+                    </a>
+                </div>
+
+                <!-- Ringkasan Tagihan Belum Bayar & Lunas -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white border-start border-warning border-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-warning bg-opacity-25 text-dark p-3 rounded-3">
+                                    <i class="bi bi-wallet2 fs-4"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">Total Tagihan Belum Bayar</small>
+                                    <h4 class="fw-bold text-danger mb-0" id="pelanggan-total-utang">Rp 0</h4>
+                                    <small class="text-muted" id="pelanggan-jumlah-belum">0 pesanan menunggu pembayaran</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white border-start border-success border-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-success bg-opacity-10 text-success p-3 rounded-3">
+                                    <i class="bi bi-check2-circle fs-4"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">Pesanan Selesai (Sudah Lunas)</small>
+                                    <h4 class="fw-bold text-success mb-0" id="pelanggan-jumlah-lunas">0 Pesanan</h4>
+                                    <small class="text-muted">Terkonfirmasi oleh kasir toko</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Filter ala Shopee -->
+                <div class="card border-0 shadow-sm rounded-4 p-2 mb-4 bg-white">
+                    <ul class="nav nav-pills nav-fill fw-semibold small" id="tab-pesanan-saya">
+                        <li class="nav-item">
+                            <button class="nav-link active rounded-3" onclick="pilihTabPesanan('Semua', this)">Semua Pesanan</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link rounded-3" onclick="pilihTabPesanan('Belum Bayar', this)">
+                                Belum Bayar <span class="badge bg-danger ms-1" id="badge-tab-belum">0</span>
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link rounded-3" onclick="pilihTabPesanan('Lunas', this)">Sudah Lunas</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Daftar Kartu Pesanan -->
+                <div id="wadah-daftar-pesanan" class="d-flex flex-column gap-3"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1 fw-semibold">Toko Sembako Rezeki</p>
+            <small class="text-white-50">Jl. Raya Pasar Lama No. 45, Slawi Wetan &bull; Buka Setiap Hari 06.00 – 21.00 WIB</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="pesanan.js"></script>
+</body>
+</html>

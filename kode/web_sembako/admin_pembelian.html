@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Pembelian - Admin Toko Sembako Rezeki</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+    <nav class="navbar navbar-expand-lg sticky-top py-3 bg-white shadow-sm">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="admin.html">
+                <i class="bi bi-shield-lock-fill text-primary fs-3"></i>
+                <span>Toko Sembako <span class="text-primary">Rezeki</span> <span class="badge bg-danger fs-6 ms-1">AREA ADMIN</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarAdmin">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarAdmin">
+                <ul class="navbar-nav mx-auto gap-lg-2 fw-semibold small">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="bi bi-box-seam-fill me-1"></i> Kelola Barang
+                        </a>
+                        <ul class="dropdown-menu shadow border-0">
+                            <li><a class="dropdown-item" href="admin.html">Master Data Barang</a></li>
+                            <li><a class="dropdown-item" href="admin_supplier.html">Data Supplier</a></li>
+                            <li><a class="dropdown-item" href="admin_pelanggan.html">Data Pelanggan</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="admin_return_barang.html">Return Barang</a></li>
+                            <li><a class="dropdown-item" href="admin_transfer_barang.html">Transfer Barang</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active text-primary" href="admin_pembelian.html"><i class="bi bi-cart-plus-fill me-1"></i> Kelola Pembelian</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="laporan.html"><i class="bi bi-file-earmark-bar-graph-fill me-1"></i> Laporan</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="fw-semibold text-dark small me-2">
+                        <i class="bi bi-person-fill-gear text-danger"></i> <span id="nama-admin-aktif">Admin</span>
+                    </span>
+                    <button type="button" onclick="logoutUser()" class="btn btn-danger btn-sm rounded-pill px-3 fw-semibold">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container-fluid px-4 my-4 flex-grow-1">
+        <!-- 1. Transaksi Pembelian Stok -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                    <h6 class="fw-bold mb-3"><i class="bi bi-cart-plus text-primary me-1"></i> Input Pembelian Stok</h6>
+                    <form onsubmit="simpanPembelianStok(event)">
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold">Supplier</label>
+                            <select id="beli-supplier" class="form-select form-select-sm" required></select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold">Barang</label>
+                            <select id="beli-barang" class="form-select form-select-sm" required></select>
+                        </div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-6">
+                                <label class="form-label small fw-semibold">Jumlah Beli</label>
+                                <input type="number" id="beli-qty" class="form-control form-control-sm" min="1" value="10" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small fw-semibold">Harga Satuan</label>
+                                <input type="number" id="beli-harga" class="form-control form-control-sm" min="500" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Status Pembayaran</label>
+                            <select id="beli-status" class="form-select form-select-sm">
+                                <option value="Lunas">Tunai (Lunas)</option>
+                                <option value="Hutang">Tempo (Hutang Pembelian)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm w-100 rounded-pill fw-semibold">Simpan & Tambah Stok</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                    <h6 class="fw-bold mb-3">Riwayat Pembelian Stok</h6>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>No. Faktur</th>
+                                    <th>Waktu</th>
+                                    <th>Supplier</th>
+                                    <th>Barang & Qty</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabel-pembelian-admin"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Hutang Pembelian & Return Pembelian -->
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="fw-bold text-danger mb-0"><i class="bi bi-wallet2 me-1"></i> Hutang Pembelian Supplier</h6>
+                        <span class="badge bg-danger" id="total-hutang-supplier">Rp 0</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Faktur</th>
+                                    <th>Supplier</th>
+                                    <th>Nominal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabel-hutang-pembelian"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                    <h6 class="fw-bold text-warning text-dark mb-3"><i class="bi bi-arrow-return-left me-1"></i> Return Pembelian ke Supplier</h6>
+                    <form onsubmit="simpanReturnPembelian(event)" class="row g-2 mb-3">
+                        <div class="col-md-4">
+                            <select id="ret-beli-supplier" class="form-select form-select-sm" required></select>
+                        </div>
+                        <div class="col-md-4">
+                            <select id="ret-beli-barang" class="form-select form-select-sm" required></select>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="number" id="ret-beli-qty" class="form-control form-control-sm" min="1" value="1" required>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-warning btn-sm w-100 fw-semibold">Retur</button>
+                        </div>
+                        <div class="col-12">
+                            <input type="text" id="ret-beli-ket" class="form-control form-control-sm" placeholder="Alasan retur ke supplier..." required>
+                        </div>
+                    </form>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Supplier</th>
+                                    <th>Barang</th>
+                                    <th>Alasan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabel-return-pembelian"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="admin_pembelian.js"></script>
+</body>
+</html>

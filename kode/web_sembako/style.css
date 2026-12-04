@@ -1,0 +1,133 @@
+/* ==================== GLOBAL STYLES ==================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 0;
+}
+
+/* ==================== NAVBAR ==================== */
+.navbar {
+    background-color: #ffffff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: #1e3a8a !important;
+    font-size: 1.35rem;
+}
+
+.nav-link {
+    white-space: nowrap;
+}
+
+.navbar .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+/* ==================== HERO & PAGE HEADER ==================== */
+.hero-section,
+.catalog-header,
+.login-sidebar {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #ffffff;
+}
+
+.hero-section {
+    padding: 95px 0;
+}
+
+.hero-pill {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #fde047;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+/* ==================== CARD PRODUK & KONTEN ==================== */
+.featured-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    transition: all 0.25s ease;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.featured-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(30, 58, 138, 0.12);
+    border-color: #93c5fd;
+}
+
+.featured-icon {
+    height: 135px;
+    background-color: #eff6ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.2rem;
+    color: #1d4ed8;
+}
+
+/* ==================== TAMBAHAN STYLE AREA ADMIN ==================== */
+.input-cari-admin {
+    width: 230px;
+}
+
+.select-filter-admin {
+    width: 190px;
+}
+
+.table-scroll-admin {
+    max-height: 65vh;
+    overflow-y: auto;
+}
+
+/* ==================== STYLE AREA PEMILIK ==================== */
+.card-kpi-pemilik {
+    border-left: 4px solid #0d6efd;
+    transition: transform 0.2s ease;
+}
+
+.card-kpi-pemilik:hover {
+    transform: translateY(-2px);
+}
+
+.card-kpi-sukses {
+    border-left: 4px solid #198754;
+}
+
+.card-kpi-bahaya {
+    border-left: 4px solid #dc3545;
+}
+
+.card-kpi-peringatan {
+    border-left: 4px solid #ffc107;
+}
+
+@media print {
+    .no-print,
+    .navbar,
+    .btn {
+        display: none !important;
+    }
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+    background-color: #0f172a;
+    color: #cbd5e1;
+}

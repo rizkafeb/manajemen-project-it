@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promo & Paket Hemat - Toko Sembako Rezeki</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+    <!-- ==================== NAVBAR PUBLIK ==================== -->
+    <nav class="navbar navbar-expand-lg sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-cart-check-fill text-primary fs-3"></i>
+                <span>Toko Sembako <span class="text-primary">Rezeki</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto fw-semibold">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="katalog.html">Katalog Sembako</a></li>
+                    <li class="nav-item"><a class="nav-link active text-primary" href="promo.html">Promo & Paket Hemat</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang & Kontak</a></li>
+                </ul>
+                <div class="d-flex gap-2 align-items-center" id="nav-auth-area">
+                    <button type="button" class="btn btn-outline-primary rounded-pill position-relative" data-bs-toggle="offcanvas" data-bs-target="#panelKeranjang">
+                        <i class="bi bi-cart3"></i> Keranjang
+                        <span id="badge-keranjang" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                    </button>
+                    <a href="login.html" id="btn-login-nav" class="btn btn-primary px-4 fw-semibold rounded-pill">
+                        <i class="bi bi-person-circle"></i> Masuk
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HEADER PROMO ==================== -->
+    <section class="catalog-header py-5 text-white">
+        <div class="container">
+            <span class="badge bg-warning text-dark fw-bold mb-2">Hemat Hingga Rp 15.000</span>
+            <h1 class="fw-bold mb-2">Promo & Paket Sembako Hemat</h1>
+            <p class="text-white-50 mb-0">Pilihan paket bundling kebutuhan dapur yang lebih irit untuk keluarga maupun hajatan.</p>
+        </div>
+    </section>
+
+    <!-- ==================== DAFTAR PAKET HEMAT ==================== -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Paket 1 -->
+                <div class="col-md-4">
+                    <div class="featured-card h-100 d-flex flex-column">
+                        <div class="featured-icon bg-primary bg-opacity-10 position-relative">
+                            <span class="badge bg-danger position-absolute top-0 end-0 m-3">Hemat Rp 8.000</span>
+                            <i class="bi bi-box2-heart-fill text-primary"></i>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h5 class="fw-bold">Paket Dapur Harian</h5>
+                            <p class="small text-muted">Cocok untuk kebutuhan memasak 1 minggu.</p>
+                            <ul class="small text-muted ps-3 mb-4">
+                                <li>Beras Premium Pulen 5kg</li>
+                                <li>Minyak Goreng Sawit 1 Liter</li>
+                                <li>Gula Pasir Putih 1kg</li>
+                                <li>Garam Dapur Beryodium 250gr</li>
+                            </ul>
+                            <div class="mt-auto border-top pt-3">
+                                <small class="text-decoration-line-through text-muted">Rp 108.500</small>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold text-primary fs-4">Rp 100.500</span>
+                                    <button class="btn btn-primary rounded-pill px-4 fw-semibold" onclick="pesanPaket('Paket Dapur Harian', 100500)">
+                                        Pesan Paket
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paket 2 -->
+                <div class="col-md-4">
+                    <div class="featured-card h-100 d-flex flex-column border-primary">
+                        <div class="featured-icon bg-warning bg-opacity-25 position-relative">
+                            <span class="badge bg-success position-absolute top-0 end-0 m-3">Paling Laris</span>
+                            <i class="bi bi-stars text-warning"></i>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h5 class="fw-bold">Paket Keluarga Lengkap</h5>
+                            <p class="small text-muted">Stok lengkap kebutuhan pokok keluarga.</p>
+                            <ul class="small text-muted ps-3 mb-4">
+                                <li>Beras Premium Pulen 5kg (2 Karung)</li>
+                                <li>Minyak Goreng Sawit 2 Liter</li>
+                                <li>Telur Ayam Negeri Segar 1kg</li>
+                                <li>Gula Pasir 1kg + Kecap Manis 520ml</li>
+                            </ul>
+                            <div class="mt-auto border-top pt-3">
+                                <small class="text-decoration-line-through text-muted">Rp 241.000</small>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold text-primary fs-4">Rp 226.000</span>
+                                    <button class="btn btn-primary rounded-pill px-4 fw-semibold" onclick="pesanPaket('Paket Keluarga Lengkap', 226000)">
+                                        Pesan Paket
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paket 3 -->
+                <div class="col-md-4">
+                    <div class="featured-card h-100 d-flex flex-column">
+                        <div class="featured-icon bg-primary bg-opacity-10 position-relative">
+                            <span class="badge bg-danger position-absolute top-0 end-0 m-3">Hemat Rp 6.000</span>
+                            <i class="bi bi-cup-hot-fill text-primary"></i>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h5 class="fw-bold">Paket Sarapan & Kopi</h5>
+                            <p class="small text-muted">Teman santai pagi hari bersama keluarga.</p>
+                            <ul class="small text-muted ps-3 mb-4">
+                                <li>Kopi Hitam Bubuk 165gr</li>
+                                <li>Teh Celup Melati (Isi 25)</li>
+                                <li>Gula Pasir Putih Kristal 1kg</li>
+                                <li>Susu Kental Manis Putih 370gr</li>
+                            </ul>
+                            <div class="mt-auto border-top pt-3">
+                                <small class="text-decoration-line-through text-muted">Rp 47.000</small>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold text-primary fs-4">Rp 41.000</span>
+                                    <button class="btn btn-primary rounded-pill px-4 fw-semibold" onclick="pesanPaket('Paket Sarapan & Kopi', 41000)">
+                                        Pesan Paket
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== OFFCANVAS KERANJANG & CHECKOUT ==================== -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="panelKeranjang">
+        <div class="offcanvas-header bg-primary text-white">
+            <h5 class="offcanvas-title fw-bold"><i class="bi bi-cart3"></i> Keranjang Belanja</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="daftar-keranjang" class="flex-grow-1 overflow-auto">
+                <p class="text-center text-muted my-5">Keranjang belanja masih kosong.</p>
+            </div>
+
+            <div class="border-top pt-3 mt-3">
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1">Nama Pembeli</label>
+                    <input type="text" id="checkout-nama" class="form-control form-control-sm" placeholder="Otomatis terisi setelah login...">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold mb-1">Metode Pengambilan / Bayar</label>
+                    <select id="checkout-metode" class="form-select form-select-sm">
+                        <option value="Ambil di Toko (Bayar Tunai)">Ambil di Toko (Bayar Tunai)</option>
+                        <option value="Antar ke Alamat (COD)">Antar ke Alamat (COD)</option>
+                    </select>
+                </div>
+                <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+                    <span>Total Bayar:</span>
+                    <span class="text-primary" id="total-keranjang">Rp 0</span>
+                </div>
+                <button type="button" class="btn btn-primary w-100 fw-bold" onclick="prosesCheckoutWebsite()">
+                    <i class="bi bi-bag-check-fill"></i> Checkout Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL NOTA PESANAN BERHASIL ==================== -->
+    <div class="modal fade" id="modalNota" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-check-circle-fill"></i> Pesanan Berhasil Dibuat!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="isi-nota"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary w-100" data-bs-dismiss="modal">Selesai</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-md-5">
+                    <h5 class="fw-bold text-white mb-3"><i class="bi bi-cart-check-fill text-warning"></i> Toko Sembako Rezeki</h5>
+                    <p class="small">Menyediakan kebutuhan bahan pangan pokok lengkap, berkualitas, dan ramah di kantong.</p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold text-white mb-3">Alamat & Jam Buka</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><i class="bi bi-geo-alt-fill text-warning me-1"></i> Jl. Raya Utama No. 15, Kab. Tegal</li>
+                        <li class="mb-2"><i class="bi bi-clock-fill text-warning me-1"></i> Senin – Minggu: 07.00 – 21.00 WIB</li>
+                        <li><i class="bi bi-telephone-fill text-warning me-1"></i> (0283) 456-7890</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="fw-bold text-white mb-3">Navigasi</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-1"><a href="index.html" class="text-decoration-none text-secondary">Beranda</a></li>
+                        <li class="mb-1"><a href="katalog.html" class="text-decoration-none text-secondary">Katalog Sembako</a></li>
+                        <li class="mb-1"><a href="promo.html" class="text-decoration-none text-secondary">Promo & Paket Hemat</a></li>
+                        <li><a href="tentang.html" class="text-decoration-none text-secondary">Tentang & Kontak</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center small text-secondary">&copy; 2026 Toko Sembako Rezeki. Semua Hak Dilindungi.</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="promo-tentang.js"></script>
+</body>
+</html>
